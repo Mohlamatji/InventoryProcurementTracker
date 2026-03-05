@@ -1,0 +1,24 @@
+@model IEnumerable<InventoryProcurementTracker.Models.Stock>
+
+<h2>Stock</h2>
+<a asp-action="Create">Add New Stock Item</a>
+<table class="table">
+    <tr>
+        <th>Item Name</th>
+        <th>Quantity</th>
+        <th>Threshold</th>
+        <th>Actions</th>
+    </tr>
+@foreach (var stock in Model)
+{
+    <tr>
+        <td>@stock.ItemName</td>
+        <td>@stock.Quantity</td>
+        <td>@stock.Threshold</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@stock.StockID">Edit</a> |
+            <a asp-action="Delete" asp-route-id="@stock.StockID">Delete</a>
+        </td>
+    </tr>
+}
+</table>

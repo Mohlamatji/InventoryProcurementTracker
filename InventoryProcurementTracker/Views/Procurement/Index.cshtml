@@ -1,0 +1,26 @@
+@model IEnumerable<InventoryProcurementTracker.Models.Procurement>
+
+<h2>Procurement</h2>
+<a asp-action="Create">Add New Procurement</a>
+<table class="table">
+    <tr>
+        <th>Item Name</th>
+        <th>Supplier</th>
+        <th>Purchase Date</th>
+        <th>Cost</th>
+        <th>Actions</th>
+    </tr>
+@foreach (var procurement in Model)
+{
+    <tr>
+        <td>@procurement.ItemName</td>
+        <td>@procurement.Supplier</td>
+        <td>@procurement.PurchaseDate.ToShortDateString()</td>
+        <td>@procurement.Cost</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@procurement.ProcurementID">Edit</a> |
+            <a asp-action="Delete" asp-route-id="@procurement.ProcurementID">Delete</a>
+        </td>
+    </tr>
+}
+</table>

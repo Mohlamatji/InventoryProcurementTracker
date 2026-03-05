@@ -1,0 +1,27 @@
+@model IEnumerable<Asset>
+
+<h2>Assets</h2>
+<a asp-action="Create">Add New Asset</a>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Purchase Date</th>
+        <th>Assigned To</th>
+        <th>Actions</th>
+    </tr>
+@foreach (var asset in Model)
+{
+    <tr>
+        <td>@asset.Name</td>
+        <td>@asset.Category</td>
+        <td>@asset.PurchaseDate.ToShortDateString()</td>
+        <td>@asset.AssignedTo</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@asset.AssetID">Edit</a> |
+            <a asp-action="Details" asp-route-id="@asset.AssetID">Details</a> |
+            <a asp-action="Delete" asp-route-id="@asset.AssetID">Delete</a>
+        </td>
+    </tr>
+}
+</table>

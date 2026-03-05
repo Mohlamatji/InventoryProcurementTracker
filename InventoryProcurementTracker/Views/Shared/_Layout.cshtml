@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Inventory & Procurement Tracker</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="container">
+        <header class="mb-4">
+            <h1>Inventory & Procurement Tracker</h1>
+            <nav class="nav">
+                <a class="nav-link" asp-controller="Assets" asp-action="Index">Assets</a>
+                <a class="nav-link" asp-controller="Stock" asp-action="Index">Stock</a>
+                <a class="nav-link" asp-controller="Procurement" asp-action="Index">Procurement</a>
+                <a class="nav-link" asp-controller="Users" asp-action="Index">Users</a>
+            </nav>
+        </header>
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+        <footer class="mt-4">
+            <p>&copy; 2026 - Inventory & Procurement Tracker</p>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,24 @@
+@model IEnumerable<InventoryProcurementTracker.Models.User>
+
+<h2>Users</h2>
+<a asp-action="Create">Add New User</a>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Role</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+@foreach (var user in Model)
+{
+    <tr>
+        <td>@user.Name</td>
+        <td>@user.Role</td>
+        <td>@user.Email</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@user.UserID">Edit</a> |
+            <a asp-action="Delete" asp-route-id="@user.UserID">Delete</a>
+        </td>
+    </tr>
+}
+</table>
